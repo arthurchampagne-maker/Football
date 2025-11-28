@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Le Football Belge</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            color: #fff;
+            line-height: 1.6;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #ED2939 0%, #000000 50%, #FDDA24 100%);
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+        
+        header h1 {
+            font-size: 2.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            margin-bottom: 0.5rem;
+        }
+        
+        nav {
+            background: rgba(0,0,0,0.3);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+        
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        nav a {
+            color: #FDDA24;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+            padding: 0.5rem 1rem;
+        }
+        
+        nav a:hover {
+            color: #ED2939;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        section {
+            background: rgba(255,255,255,0.05);
+            margin: 2rem 0;
+            padding: 2rem;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        h2 {
+            color: #FDDA24;
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+            border-bottom: 2px solid #ED2939;
+            padding-bottom: 0.5rem;
+        }
+        
+        h3 {
+            color: #ED2939;
+            margin: 1.5rem 0 1rem;
+            font-size: 1.5rem;
+        }
+        
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .team-card {
+            background: linear-gradient(135deg, rgba(237,41,57,0.2), rgba(253,218,36,0.2));
+            padding: 1.5rem;
+            border-radius: 10px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid rgba(253,218,36,0.3);
+        }
+        
+        .team-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px rgba(253,218,36,0.3);
+        }
+        
+        .team-card h4 {
+            color: #FDDA24;
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+        
+        .player-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .player-card {
+            background: rgba(0,0,0,0.3);
+            padding: 1rem;
+            border-radius: 8px;
+            border-left: 3px solid #ED2939;
+        }
+        
+        .stat-box {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .stat {
+            text-align: center;
+            padding: 1.5rem;
+            background: rgba(237,41,57,0.2);
+            border-radius: 10px;
+            flex: 1;
+            min-width: 150px;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            color: #FDDA24;
+            font-weight: bold;
+        }
+        
+        .stat-label {
+            color: #ccc;
+            margin-top: 0.5rem;
+        }
+        
+        footer {
+            background: rgba(0,0,0,0.5);
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+            border-top: 2px solid #ED2939;
+        }
+        
+        .highlight {
+            color: #FDDA24;
+            font-weight: bold;
+        }
+        
+        ul {
+            margin-left: 1.5rem;
+            margin-top: 1rem;
+        }
+        
+        li {
+            margin: 0.5rem 0;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>⚽ Le Football Belge</h1>
+        <p>La passion des Diables Rouges et de la Jupiler Pro League</p>
+    </header>
+    
+    <nav>
+        <ul>
+            <li><a href="#equipe-nationale">Équipe Nationale</a></li>
+            <li><a href="#championnat">Championnat</a></li>
+            <li><a href="#clubs">Clubs Majeurs</a></li>
+            <li><a href="#legendes">Légendes</a></li>
+            <li><a href="#palmares">Palmarès</a></li>
+        </ul>
+    </nav>
+    
+    <div class="container">
+        <section id="equipe-nationale">
+            <h2>🇧🇪 Les Diables Rouges</h2>
+            <p>L'équipe nationale de Belgique, surnommée les <span class="highlight">Diables Rouges</span>, représente la Belgique dans les compétitions internationales de football. Elle est devenue l'une des meilleures équipes au monde, atteignant la première place du classement FIFA.</p>
+            
+            <div class="stat-box">
+                <div class="stat">
+                    <div class="stat-number">3e</div>
+                    <div class="stat-label">Coupe du Monde 2018</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">#1</div>
+                    <div class="stat-label">Classement FIFA (2018-2021)</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">1980</div>
+                    <div class="stat-label">Finaliste Euro</div>
+                </div>
+            </div>
+            
+            <h3>Joueurs Emblématiques Actuels</h3>
+            <div class="player-list">
+                <div class="player-card">
+                    <strong>Kevin De Bruyne</strong><br>
+                    Milieu - Manchester City
+                </div>
+                <div class="player-card">
+                    <strong>Romelu Lukaku</strong><br>
+                    Attaquant - Napoli
+                </div>
+                <div class="player-card">
+                    <strong>Thibaut Courtois</strong><br>
+                    Gardien - Real Madrid
+                </div>
+                <div class="player-card">
+                    <strong>Jérémy Doku</strong><br>
+                    Ailier - Manchester City
+                </div>
+            </div>
+        </section>
+        
+        <section id="championnat">
+            <h2>🏆 Jupiler Pro League</h2>
+            <p>La <span class="highlight">Jupiler Pro League</span> est le championnat de football professionnel de première division en Belgique. Elle est connue pour son système de playoffs unique et pour être un excellent vivier de jeunes talents.</p>
+            
+            <h3>Format du Championnat</h3>
+            <ul>
+                <li><strong>Phase régulière</strong> : 16 équipes jouent 30 matchs (aller-retour)</li>
+                <li><strong>Playoffs</strong> : Les 6 premiers s'affrontent pour le titre</li>
+                <li><strong>Europe Playoffs</strong> : Places qualificatives européennes</li>
+                <li><strong>Relégation</strong> : Le dernier descend directement</li>
+            </ul>
+        </section>
+        
+        <section id="clubs">
+            <h2>⭐ Clubs Majeurs</h2>
+            
+            <div class="team-grid">
+                <div class="team-card">
+                    <h4>RSC Anderlecht</h4>
+                    <p><strong>Ville :</strong> Bruxelles</p>
+                    <p><strong>Titres :</strong> 34 championnats</p>
+                    <p><strong>Stade :</strong> Lotto Park</p>
+                    <p>Le club le plus titré de Belgique avec une riche histoire européenne.</p>
+                </div>
+                
+                <div class="team-card">
+                    <h4>Club Brugge</h4>
+                    <p><strong>Ville :</strong> Bruges</p>
+                    <p><strong>Titres :</strong> 19 championnats</p>
+                    <p><strong>Stade :</strong> Jan Breydel</p>
+                    <p>Finaliste de la Coupe UEFA 1976 et habitué de la Ligue des Champions.</p>
+                </div>
+                
+                <div class="team-card">
+                    <h4>Standard de Liège</h4>
+                    <p><strong>Ville :</strong> Liège</p>
+                    <p><strong>Titres :</strong> 10 championnats</p>
+                    <p><strong>Stade :</strong> Maurice Dufrasne</p>
+                    <p>Grand club wallon avec des supporters passionnés.</p>
+                </div>
+                
+                <div class="team-card">
+                    <h4>KRC Genk</h4>
+                    <p><strong>Ville :</strong> Genk</p>
+                    <p><strong>Titres :</strong> 4 championnats</p>
+                    <p><strong>Stade :</strong> Cegeka Arena</p>
+                    <p>Réputé pour sa formation de jeunes talents comme De Bruyne.</p>
+                </div>
+                
+                <div class="team-card">
+                    <h4>Royal Antwerp</h4>
+                    <p><strong>Ville :</strong> Anvers</p>
+                    <p><strong>Titres :</strong> 4 championnats</p>
+                    <p><strong>Stade :</strong> Bosuilstadion</p>
+                    <p>Le plus ancien club de Belgique, fondé en 1880.</p>
+                </div>
+                
+                <div class="team-card">
+                    <h4>Union Saint-Gilloise</h4>
+                    <p><strong>Ville :</strong> Bruxelles</p>
+                    <p><strong>Titres :</strong> 11 championnats</p>
+                    <p><strong>Stade :</strong> Joseph Marien</p>
+                    <p>Retour spectaculaire au sommet après des décennies difficiles.</p>
+                </div>
+            </div>
+        </section>
+        
+        <section id="legendes">
+            <h2>👑 Légendes du Football Belge</h2>
+            
+            <div class="player-list">
+                <div class="player-card">
+                    <strong>Jean-Marie Pfaff</strong><br>
+                    Gardien légendaire - Bayern Munich
+                </div>
+                <div class="player-card">
+                    <strong>Jan Ceulemans</strong><br>
+                    Milieu - Club Brugge (96 sélections)
+                </div>
+                <div class="player-card">
+                    <strong>Enzo Scifo</strong><br>
+                    Meneur de jeu - 4 Coupes du Monde
+                </div>
+                <div class="player-card">
+                    <strong>Paul Van Himst</strong><br>
+                    Attaquant - Anderlecht (légende)
+                </div>
+                <div class="player-card">
+                    <strong>Eden Hazard</strong><br>
+                    Ailier - Chelsea, Real Madrid
+                </div>
+                <div class="player-card">
+                    <strong>Vincent Kompany</strong><br>
+                    Défenseur - Manchester City
+                </div>
+            </div>
+        </section>
+        
+        <section id="palmares">
+            <h2>🏅 Palmarès International</h2>
+            
+            <h3>Équipe Nationale</h3>
+            <ul>
+                <li><strong>Coupe du Monde</strong> : 3e place (2018), 4e place (1986)</li>
+                <li><strong>Championnat d'Europe</strong> : Finaliste (1980), 2e place (1972)</li>
+                <li><strong>Jeux Olympiques</strong> : Médaille d'or (1920)</li>
+            </ul>
+            
+            <h3>Clubs en Compétitions Européennes</h3>
+            <ul>
+                <li><strong>Club Brugge</strong> : Finaliste Coupe UEFA (1976), Finaliste Coupe d'Europe (1978)</li>
+                <li><strong>Anderlecht</strong> : Vainqueur Coupe UEFA (1983), Coupe des Coupes (1976, 1978)</li>
+                <li><strong>KV Malines</strong> : Vainqueur Coupe des Coupes (1988)</li>
+            </ul>
+        </section>
+    </div>
+    
+    <footer>
+        <p>&copy; 2024 Le Football Belge - Une passion nationale 🇧🇪⚽</p>
+        <p><em>Allez les Diables Rouges !</em></p>
+    </footer>
+</body>
+</html>
